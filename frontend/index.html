@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b14">
+
+    <title>DHARON AI | Personal AI Intelligence</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">D</div>
+            <div class="logo-info">
+                <h2>DHARON AI</h2>
+                <span id="robot-state">SYSTEM ONLINE</span>
+            </div>
+        </div>
+
+        <div class="header-status">
+            <span class="status-dot"></span>
+            <span>AI CONNECTED</span>
+        </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <main class="main-layout">
+
+        <!-- ROBOT -->
+        <section class="robot-area" id="robot-area">
+            <div class="robot-glow"></div>
+
+            <div id="robot-container"></div>
+
+            <div class="robot-information">
+                <h2>DHARON</h2>
+                <p>Your Personal AI Intelligence System</p>
+
+                <div class="robot-status">
+                    <span class="status-dot"></span>
+                    <span>Ready to assist</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAT -->
+        <section class="chat-area" id="chat-area">
+
+            <div class="chat-header">
+                <div>
+                    <h2>AI Assistant</h2>
+                    <p>Your intelligent conversation space</p>
+                </div>
+
+                <button id="clear-chat-button" type="button">
+                    Clear Chat
+                </button>
+            </div>
+
+            <div id="chat-messages" class="chat-messages">
+
+                <div class="welcome-message">
+                    <h2>Hello! I'm DHARON.</h2>
+                    <p>How can I help you today?</p>
+                </div>
+
+                <div id="dharon-thinking" class="dharon-thinking" hidden>
+                    <div class="thinking-logo">D</div>
+                    <h2>DHARON</h2>
+                    <p>
+                        DHARON is thinking
+                        <span class="thinking-dots"></span>
+                    </p>
+                </div>
+
+            </div>
+
+            <button
+                id="scroll-bottom-button"
+                class="scroll-bottom-button"
+                type="button"
+                hidden>
+                ↓
+            </button>
+
+            <div id="selected-files" class="selected-files"></div>
+
+            <div id="image-preview-area" class="image-preview-area" hidden>
+                <img id="image-preview" alt="Selected image">
+                <button id="remove-image" type="button">Remove</button>
+            </div>
+
+            <!-- INPUT AREA -->
+            <div class="chat-input-wrapper">
+
+                <div id="attachment-menu" class="attachment-menu" hidden>
+                    <button id="upload-file-option" type="button">Upload File</button>
+                    <button id="upload-image-option" type="button">Upload Image</button>
+                    <button id="camera-option" type="button">Camera</button>
+                    <button id="create-image-option" type="button">Generate Image</button>
+                </div>
+
+                <input
+                    type="file"
+                    id="file-input"
+                    accept=".pdf,.docx,.txt,.csv"
+                    multiple
+                    hidden>
+
+                <input
+                    type="file"
+                    id="image-input"
+                    accept="image/*"
+                    hidden>
+
+                <div class="chat-input-area">
+
+                    <button
+                        id="image-button"
+                        class="attachment-button"
+                        type="button"
+                        title="Attachments"
+                        aria-expanded="false">
+                        +
+                    </button>
+
+                    <textarea
+                        id="message-input"
+                        placeholder="Message DHARON..."
+                        rows="1"></textarea>
+
+                    <button
+                        id="voice-button"
+                        class="voice-button"
+                        type="button"
+                        title="Voice input">
+                        🎙
+                    </button>
+
+                    <button
+                        id="send-button"
+                        class="send-button"
+                        type="button"
+                        title="Send message">
+                        ➤
+                    </button>
+
+                </div>
+
+                <p class="input-footer">
+                    DHARON AI can make mistakes. Verify important information.
+                </p>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- MOBILE NAVBAR -->
+    <nav class="mobile-navbar" id="mobile-navbar">
+
+        <button class="nav-item active" id="nav-robot" type="button">
+            <span class="nav-icon">◉</span>
+            <span>Robot</span>
+        </button>
+
+        <button class="nav-item" id="nav-new-chat" type="button">
+            <span class="nav-icon new-chat-icon">＋</span>
+            <span>New Chat</span>
+        </button>
+
+        <button class="nav-item" id="nav-history" type="button">
+            <span class="nav-icon">◷</span>
+            <span>History</span>
+        </button>
+
+    </nav>
+
+    <!-- CAMERA MODAL -->
+    <div id="camera-modal" class="camera-modal" hidden>
+        <div class="camera-box">
+
+            <div class="camera-heading">
+                <h2>DHARON AI CAMERA</h2>
+                <p>Capture an image for AI analysis</p>
+            </div>
+
+            <video id="camera-preview" autoplay playsinline></video>
+
+            <div class="camera-actions">
+                <button id="capture-photo" type="button">Capture Photo</button>
+                <button id="close-camera" type="button">Close</button>
+            </div>
+
+            <canvas id="camera-canvas" hidden></canvas>
+        </div>
+    </div>
+
+    <!-- EXISTING ROBOT SCRIPTS -->
+    <script type="module" src="/js/robot.js"></script>
+    <script type="module" src="/js/app.js"></script>
+
+</body>
+</html>

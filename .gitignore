@@ -1,0 +1,36 @@
+.env
+dharon_env/
+__pycache__/
+backend/uploads/*
+database/*.db
+node_modules/
+frontend-react/node_modules/
+frontend-react/dist/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+dharon_env/
+
+# Node
+node_modules/
+dist/
+build/
+
+# Backend data
+backend/uploads/*
+database/*.db
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
