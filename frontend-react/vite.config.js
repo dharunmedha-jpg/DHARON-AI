@@ -64,9 +64,28 @@ function serveProtectedRobotAssets() {
 }
 
 export default defineConfig({
-  base: "/DHARON-AI/",
+  // Vercel deploys at the root URL
+  base: "/",
 
   plugins: [react(), serveProtectedRobotAssets()],
+
+  // Resolve Three.js imports from frontend-react/node_modules
+  resolve: {
+    alias: [
+      {
+        find: /^three\/addons\/(.*)$/,
+        replacement:
+          path.resolve(__dirname, "node_modules/three/examples/jsm") + "/$1",
+      },
+      {
+        find: /^three$/,
+        replacement: path.resolve(
+          __dirname,
+          "node_modules/three/build/three.module.js"
+        ),
+      },
+    ],
+  },
 
   server: {
     port: 5173,
