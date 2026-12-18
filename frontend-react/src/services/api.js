@@ -1,7 +1,4 @@
-export const API_BASE =
-  typeof window !== "undefined" && window.location.port === "5000"
-    ? ""
-    : import.meta.env.vite_api_url || "http://127.0.0.1:5000";
+export const API_BASE = "https://dharon-ai-1.onrender.com";
 
 export function resolveBackendUrl(path) {
   if (!path) return "";
