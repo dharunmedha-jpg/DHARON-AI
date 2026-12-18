@@ -29,7 +29,10 @@ function serveProtectedRobotAssets() {
     const relativePath = reqUrl.slice("/assets/".length);
     const resolvedPath = path.resolve(legacyAssetsDir, relativePath);
 
-    if (!resolvedPath.startsWith(legacyAssetsDir) || !fs.existsSync(resolvedPath)) {
+    if (
+      !resolvedPath.startsWith(legacyAssetsDir) ||
+      !fs.existsSync(resolvedPath)
+    ) {
       return next();
     }
 
@@ -37,16 +40,23 @@ function serveProtectedRobotAssets() {
     if (!stat.isFile()) return next();
 
     const ext = path.extname(resolvedPath).toLowerCase();
-    res.setHeader("Content-Type", MIME_TYPES[ext] || "application/octet-stream");
+
+    res.setHeader(
+      "Content-Type",
+      MIME_TYPES[ext] || "application/octet-stream"
+    );
+
     res.setHeader("Content-Length", stat.size);
     fs.createReadStream(resolvedPath).pipe(res);
   };
 
   return {
     name: "serve-protected-robot-assets",
+
     configureServer(server) {
       server.middlewares.use(middleware);
     },
+
     configurePreviewServer(server) {
       server.middlewares.use(middleware);
     },
@@ -60,9 +70,11 @@ export default defineConfig({
 
   server: {
     port: 5173,
+
     fs: {
       allow: [projectRoot],
     },
+
     proxy: {
       "/api": "http://127.0.0.1:5000",
       "/generated_images": "http://127.0.0.1:5000",
