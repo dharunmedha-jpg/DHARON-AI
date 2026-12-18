@@ -1,3 +1,4 @@
+
 import fs from "node:fs";
 import path from "node:path";
 import { defineConfig } from "vite";
@@ -20,6 +21,7 @@ const MIME_TYPES = {
 function serveProtectedRobotAssets() {
   const middleware = (req, res, next) => {
     const reqUrl = (req.url || "").split("?")[0];
+
     if (!reqUrl.startsWith("/assets/")) {
       return next();
     }
@@ -32,9 +34,7 @@ function serveProtectedRobotAssets() {
     }
 
     const stat = fs.statSync(resolvedPath);
-    if (!stat.isFile()) {
-      return next();
-    }
+    if (!stat.isFile()) return next();
 
     const ext = path.extname(resolvedPath).toLowerCase();
     res.setHeader("Content-Type", MIME_TYPES[ext] || "application/octet-stream");
@@ -54,7 +54,10 @@ function serveProtectedRobotAssets() {
 }
 
 export default defineConfig({
+  base: "/DHARON-AI/",
+
   plugins: [react(), serveProtectedRobotAssets()],
+
   server: {
     port: 5173,
     fs: {
@@ -67,10 +70,10 @@ export default defineConfig({
       "/uploads": "http://127.0.0.1:5000",
     },
   },
+
   build: {
     outDir: "dist",
     assetsDir: "static",
     emptyOutDir: true,
   },
 });
-

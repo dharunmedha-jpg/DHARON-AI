@@ -34,3 +34,6 @@ database/*.db
 # OS
 .DS_Store
 Thumbs.db
+
+backend/generated_audio/*
+backend/generated_images/*

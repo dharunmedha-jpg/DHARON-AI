@@ -869,7 +869,7 @@ window.addEventListener("offline", () => {
 const loader = new GLTFLoader();
 
 loader.load(
-    "/assets/robot/dharon-ai-robot-v6.glb",
+    `${import.meta.env.BASE_URL}assets/robot/dharon-ai-robot-v6.glb`,
 
     gltf => {
         robot = gltf.scene;
